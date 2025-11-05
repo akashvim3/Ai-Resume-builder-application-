@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cover Letter Builder - Create Professional Cover Letters</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/cover.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="builder-page">
+    <!-- Builder Navigation -->
+    <nav class="builder-nav">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-brain"></i>
+                <span>AI Resume Pro</span>
+            </div>
+            <div class="builder-actions">
+                <button class="btn-secondary" onclick="importResume()">
+                    <i class="fas fa-file-import"></i> Import from Resume
+                </button>
+                <button class="btn-secondary" onclick="saveCoverLetter()">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button class="btn-primary" onclick="downloadCoverLetter()">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Builder Container -->
+    <div class="builder-container">
+        <!-- Sidebar Controls -->
+        <aside class="builder-sidebar">
+            <div class="sidebar-header">
+                <h3>Cover Letter Builder</h3>
+                <p>Create a compelling cover letter</p>
+            </div>
+
+            <!-- Templates Selection -->
+            <div class="cover-letter-templates">
+                <h4>Choose Template</h4>
+                <div class="template-selector">
+                    <button class="template-option active" data-template="professional">
+                        <i class="fas fa-briefcase"></i> Professional
+                    </button>
+                    <button class="template-option" data-template="creative">
+                        <i class="fas fa-palette"></i> Creative
+                    </button>
+                    <button class="template-option" data-template="modern">
+                        <i class="fas fa-rocket"></i> Modern
+                    </button>
+                </div>
+            </div>
+
+            <!-- Forms Container -->
+            <div class="forms-container">
+                <!-- Contact Information -->
+                <div class="form-section active">
+                    <h3>Your Information</h3>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <label for="cl-fullName"></label><input type="text" id="cl-fullName" placeholder="John Doe">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <label for="cl-email"></label><input type="email" id="cl-email" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <label for="cl-phone"></label><input type="tel" id="cl-phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <label for="cl-address"></label><input type="text" id="cl-address" placeholder="City, State, ZIP">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn Profile</label>
+                        <label for="cl-linkedin"></label><input type="url" id="cl-linkedin" placeholder="linkedin.com/in/username">
+                    </div>
+                </div>
+
+                <!-- Company Information -->
+                <div class="form-section active" style="margin-top: 2rem;">
+                    <h3>Company & Position</h3>
+                    <div class="form-group">
+                        <label>Company Name *</label>
+                        <label for="company-name"></label><input type="text" id="company-name" placeholder="e.g., Google Inc.">
+                    </div>
+                    <div class="form-group">
+                        <label>Hiring Manager Name</label>
+                        <label for="hiring-manager"></label><input type="text" id="hiring-manager" placeholder="e.g., Sarah Johnson">
+                    </div>
+                    <div class="form-group">
+                        <label>Job Title *</label>
+                        <label for="job-title"></label><input type="text" id="job-title" placeholder="e.g., Senior Software Engineer">
+                    </div>
+                    <div class="form-group">
+                        <label>How did you find this position?</label>
+                        <label for="job-source"></label><select id="job-source">
+                            <option value="">Select...</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="indeed">Indeed</option>
+                            <option value="company-website">Company Website</option>
+                            <option value="referral">Employee Referral</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Cover Letter Content -->
+                <div class="form-section active" style="margin-top: 2rem;">
+                    <h3>Letter Content</h3>
+
+                    <!-- AI Generation Options -->
+                    <div class="ai-generation-box">
+                        <h4><i class="fas fa-magic"></i> AI-Powered Generation</h4>
+                        <p>Let AI create a professional cover letter for you</p>
+                        <div class="form-group">
+                            <label>Paste Job Description (Optional)</label>
+                            <label for="job-description"></label><textarea id="job-description" rows="4" placeholder="Paste the job description here for better AI results..."></textarea>
+                        </div>
+                        <button class="ai-btn-large" onclick="generateCoverLetter()">
+                            <i class="fas fa-robot"></i> Generate Full Cover Letter with AI
+                        </button>
+                        <div class="or-divider">
+                            <span>OR</span>
+                        </div>
+                        <button class="ai-btn-large secondary" onclick="generateBySection()">
+                            <i class="fas fa-list"></i> Generate Section by Section
+                        </button>
+                    </div>
+
+                    <!-- Opening Paragraph -->
+                    <div class="content-section">
+                        <div class="section-header">
+                            <label>Opening Paragraph</label>
+                            <button class="mini-ai-btn" onclick="generateOpening()">
+                                <i class="fas fa-magic"></i> AI Generate
+                            </button>
+                        </div>
+                        <label for="opening-paragraph"></label><textarea id="opening-paragraph" rows="4" placeholder="Introduce yourself and express your enthusiasm for the position..."></textarea>
+                        <span class="char-counter"><span id="openingCount">0</span>/300</span>
+                    </div>
+
+                    <!-- Body Paragraphs -->
+                    <div class="content-section">
+                        <div class="section-header">
+                            <label>Body Paragraph 1 - Why You're a Great Fit</label>
+                            <button class="mini-ai-btn" onclick="generateBody1()">
+                                <i class="fas fa-magic"></i> AI Generate
+                            </button>
+                        </div>
+                        <label for="body-paragraph-1"></label><textarea id="body-paragraph-1" rows="5" placeholder="Highlight your relevant experience and skills..."></textarea>
+                        <span class="char-counter"><span id="body1Count">0</span>/400</span>
+                    </div>
+
+                    <div class="content-section">
+                        <div class="section-header">
+                            <label>Body Paragraph 2 - Why This Company</label>
+                            <button class="mini-ai-btn" onclick="generateBody2()">
+                                <i class="fas fa-magic"></i> AI Generate
+                            </button>
+                        </div>
+                        <label for="body-paragraph-2"></label><textarea id="body-paragraph-2" rows="5" placeholder="Explain why you want to work for this company..."></textarea>
+                        <span class="char-counter"><span id="body2Count">0</span>/400</span>
+                    </div>
+
+                    <!-- Closing Paragraph -->
+                    <div class="content-section">
+                        <div class="section-header">
+                            <label>Closing Paragraph</label>
+                            <button class="mini-ai-btn" onclick="generateClosing()">
+                                <i class="fas fa-magic"></i> AI Generate
+                            </button>
+                        </div>
+                        <label for="closing-paragraph"></label><textarea id="closing-paragraph" rows="3" placeholder="Thank them and express your desire for an interview..."></textarea>
+                        <span class="char-counter"><span id="closingCount">0</span>/200</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Live Preview -->
+        <main class="builder-preview">
+            <div class="preview-header">
+                <h3>Live Preview</h3>
+                <div class="preview-actions">
+                    <button class="icon-btn" onclick="zoomOut()">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button class="icon-btn" onclick="zoomIn()">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="icon-btn" onclick="changeTemplate()">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="preview-container">
+                <div class="cover-letter-preview" id="coverLetterPreview">
+                    <!-- Header -->
+                    <div class="cl-header">
+                        <h2 id="preview-cl-name">Your Name</h2>
+                        <div class="cl-contact-info">
+                            <span id="preview-cl-email"></span>
+                            <span id="preview-cl-phone"></span>
+                        </div>
+                        <div class="cl-address-info">
+                            <span id="preview-cl-address"></span>
+                        </div>
+                        <div class="cl-linkedin">
+                            <span id="preview-cl-linkedin"></span>
+                        </div>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="cl-date">
+                        <p id="preview-date"></p>
+                    </div>
+
+                    <!-- Recipient -->
+                    <div class="cl-recipient">
+                        <p id="preview-hiring-manager"></p>
+                        <p id="preview-company-name"></p>
+                    </div>
+
+                    <!-- Salutation -->
+                    <div class="cl-salutation">
+                        <p id="preview-salutation">Dear Hiring Manager,</p>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="cl-content">
+                        <p id="preview-opening" class="cl-paragraph"></p>
+                        <p id="preview-body1" class="cl-paragraph"></p>
+                        <p id="preview-body2" class="cl-paragraph"></p>
+                        <p id="preview-closing" class="cl-paragraph"></p>
+                    </div>
+
+                    <!-- Signature -->
+                    <div class="cl-signature">
+                        <p>Sincerely,</p>
+                        <p id="preview-signature-name" class="signature-name"></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tips Panel -->
+    <div class="tips-panel" id="tipsPanel">
+        <button class="close-tips" onclick="closeTips()">×</button>
+        <h3><i class="fas fa-lightbulb"></i> Cover Letter Tips</h3>
+        <div class="tips-content">
+            <div class="tip-item">
+                <h4>Keep it Concise</h4>
+                <p>Aim for 3-4 paragraphs and no more than one page</p>
+            </div>
+            <div class="tip-item">
+                <h4>Customize for Each Job</h4>
+                <p>Tailor your cover letter to match the specific job requirements</p>
+            </div>
+            <div class="tip-item">
+                <h4>Show, Don't Tell</h4>
+                <p>Use specific examples and quantifiable achievements</p>
+            </div>
+            <div class="tip-item">
+                <h4>Research the Company</h4>
+                <p>Mention specific company values or recent achievements</p>
+            </div>
+            <div class="tip-item">
+                <h4>Professional Tone</h4>
+                <p>Be enthusiastic but maintain professionalism</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips Toggle Button -->
+    <button class="tips-toggle-btn" onclick="toggleTips()">
+        <i class="fas fa-lightbulb"></i>
+        <span>Tips</span>
+    </button>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/cover-letter.js"></script>
+</body>
+</html>

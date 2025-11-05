@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Templates - AI Resume Builder</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>AI Resume Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="templates.html" class="active">Templates</a></li>
+                <li><a href="builder.html">Build Resume</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button class="cta-btn" onclick="window.location.href='builder.html'">Get Started</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Templates Hero -->
+    <section class="page-hero">
+        <h1>Professional Resume Templates</h1>
+        <p>Choose from 50+ ATS-friendly templates designed by career experts</p>
+    </section>
+
+    <!-- Template Filters -->
+    <section class="template-filters">
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">All Templates</button>
+            <button class="filter-btn" data-filter="modern">Modern</button>
+            <button class="filter-btn" data-filter="professional">Professional</button>
+            <button class="filter-btn" data-filter="creative">Creative</button>
+            <button class="filter-btn" data-filter="minimal">Minimal</button>
+            <button class="filter-btn" data-filter="executive">Executive</button>
+        </div>
+    </section>
+
+    <!-- Templates Grid -->
+    <section class="templates-section">
+        <div class="templates-grid">
+            <!-- Template 1 -->
+            <div class="template-card" data-category="modern">
+                <div class="template-preview">
+                    <div class="template-image modern-template">
+                        <div class="template-header"></div>
+                        <div class="template-sidebar"></div>
+                        <div class="template-content">
+                            <div class="content-line"></div>
+                            <div class="content-line short"></div>
+                            <div class="content-line"></div>
+                        </div>
+                    </div>
+                    <div class="template-overlay">
+                        <button class="use-template-btn" onclick="selectTemplate('modern-professional')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Modern Professional</h3>
+                    <div class="template-tags">
+                        <span class="tag">ATS-Friendly</span>
+                        <span class="tag">Popular</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 2 -->
+            <div class="template-card" data-category="professional">
+                <div class="template-preview">
+                    <div class="template-image professional-template">
+                        <div class="template-header-simple"></div>
+                        <div class="template-content-full">
+                            <div class="content-line"></div>
+                            <div class="content-line"></div>
+                            <div class="content-line short"></div>
+                        </div>
+                    </div>
+                    <div class="template-overlay">
+                        <button class="use-template-btn" onclick="selectTemplate('classic-professional')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Classic Professional</h3>
+                    <div class="template-tags">
+                        <span class="tag">ATS-Friendly</span>
+                        <span class="tag">Traditional</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 3 -->
+            <div class="template-card" data-category="creative">
+                <div class="template-preview">
+                    <div class="template-image creative-template">
+                        <div class="template-creative-header"></div>
+                        <div class="template-two-column">
+                            <div class="column-left"></div>
+                            <div class="column-right"></div>
+                        </div>
+                    </div>
+                    <div class="template-overlay">
+                        <button class="use-template-btn" onclick="selectTemplate('creative-impact')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Creative Impact</h3>
+                    <div class="template-tags">
+                        <span class="tag">Creative</span>
+                        <span class="tag">Bold</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 4 -->
+            <div class="template-card" data-category="minimal">
+                <div class="template-preview">
+                    <div class="template-image minimal-template">
+                        <div class="minimal-header"></div>
+                        <div class="minimal-content">
+                            <div class="content-line"></div>
+                            <div class="content-line"></div>
+                            <div class="content-line short"></div>
+                        </div>
+                    </div>
+                    <div class="template-overlay">
+                        <button class="use-template-btn" onclick="selectTemplate('minimal-clean')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Minimal Clean</h3>
+                    <div class="template-tags">
+                        <span class="tag">ATS-Friendly</span>
+                        <span class="tag">Simple</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 5 -->
+            <div class="template-card" data-category="modern">
+                <div class="template-preview">
+                    <div class="template-image tech-template">
+                        <div class="tech-sidebar"></div>
+                        <div class="tech-main">
+                            <div class="content-line"></div>
+                            <div class="content-line"></div>
+                        </div>
+                    </div>
+                    <div class="template-overlay">
+                        <button class="use-template-btn" onclick="selectTemplate('tech-savvy')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Tech Savvy</h3>
+                    <div class="template-tags">
+                        <span class="tag">ATS-Friendly</span>
+                        <span class="tag">Tech</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 6 -->
+            <div class="template-card" data-category="executive">
+                <div class="template-preview">
+                    <div class="template-image executive-template">
+                        <div class="executive-header"></div>
+                        <div class="executive-content">
+                            <div class="content-line"></div>
+                            <div class="content-line"></div>
+                        </div>
+                    </div>
+                    <div class="template-overlay">
+                        <button class="use-template-btn" onclick="selectTemplate('executive-elite')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Executive Elite</h3>
+                    <div class="template-tags">
+                        <span class="tag">Premium</span>
+                        <span class="tag">Executive</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 7 -->
+            <div class="template-card" data-category="creative">
+                <div class="template-preview">
+                    <div class="template-image designer-template">
+                        <div class="designer-layout">
+                            <div class="designer-sidebar"></div>
+                            <div class="designer-content"></div>
+                        </div>
+                    </div>
+                    <div class="template-overlay">
+                        <button class="use-template-btn" onclick="selectTemplate('designer-portfolio')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Designer Portfolio</h3>
+                    <div class="template-tags">
+                        <span class="tag">Creative</span>
+                        <span class="tag">Design</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 8 -->
+            <div class="template-card" data-category="professional">
+                <div class="template-preview">
+                    <div class="template-image corporate-template">
+                        <div class="corporate-header"></div>
+                        <div class="corporate-body">
+                            <div class="content-line"></div>
+                            <div class="content-line"></div>
+                        </div>
+                    </div>
+                    <div class="template-overlay">
+                        <button class="use-template-btn" onclick="selectTemplate('corporate-standard')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Corporate Standard</h3>
+                    <div class="template-tags">
+                        <span class="tag">ATS-Friendly</span>
+                        <span class="tag">Corporate</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Template 9 -->
+            <div class="template-card" data-category="minimal">
+                <div class="template-preview">
+                    <div class="template-image swiss-template">
+                        <div class="swiss-header"></div>
+                        <div class="swiss-content">
+                            <div class="content-line"></div>
+                            <div class="content-line short"></div>
+                        </div>
+                    </div>
+                    <div class="template-overlay">
+                        <button class="use-template-btn" onclick="selectTemplate('swiss-style')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <h3>Swiss Style</h3>
+                    <div class="template-tags">
+                        <span class="tag">ATS-Friendly</span>
+                        <span class="tag">Minimal</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Template Features -->
+    <section class="template-features">
+        <h2>All Templates Include</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <h3>ATS-Optimized</h3>
+                <p>Pass applicant tracking systems with ease</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <h3>Fully Customizable</h3>
+                <p>Edit colors, fonts, and layouts</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <h3>Print-Ready</h3>
+                <p>Perfect formatting for PDF export</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-check-circle"></i>
+                <h3>Mobile Responsive</h3>
+                <p>Edit on any device seamlessly</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Create Your Resume?</h2>
+        <p>Choose a template and start building in minutes</p>
+        <button class="cta-large-btn" onclick="window.location.href='builder.html'">
+            <i class="fas fa-rocket"></i> Start Building Now
+        </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Resume Pro</span>
+                </div>
+                <p>Empowering job seekers with AI-powered resume building technology since 2025.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="templates.html">Templates</a></li>
+                    <li><a href="builder.html">Resume Builder</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="cover-letter.html">Resume Examples</a></li>
+                    <li><a href="blog.html">Career Blog</a></li>
+                    <li><a href="#">CV Writing Tips</a></li>
+                    <li><a href="faq.html">Interview Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AI Resume Pro. All rights reserved. | Designed with <i class="fas fa-heart"></i> for job seekers worldwide</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        function selectTemplate(templateName) {
+            localStorage.setItem('selectedTemplate', templateName);
+            window.location.href = 'builder.html';
+        }
+    </script>
+</body>
+</html>

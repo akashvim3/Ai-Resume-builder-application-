@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - AI Resume Builder</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>AI Resume Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Index</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="builder.html">Create Resume</a></li>
+                <li><a href="cover-letter.html">Cover Letter</a></li>
+                <li><a href="analytics.html">Analytics</a></li>
+            </ul>
+            <div class="user-menu">
+                <button class="user-btn" onclick="toggleUserMenu()">
+                    <i class="fas fa-user-circle"></i>
+                    <span>John Doe</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#"><i class="fas fa-user"></i> Profile</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h1>Welcome back, John! 👋</h1>
+                <p>Let's continue building your career success</p>
+            </div>
+            <div class="quick-actions">
+                <button class="action-btn primary" onclick="window.location.href='builder.html'">
+                    <i class="fas fa-plus-circle"></i> New Resume
+                </button>
+                <button class="action-btn secondary" onclick="window.location.href='cover-letter.html'">
+                    <i class="fas fa-file-alt"></i> New Cover Letter
+                </button>
+            </div>
+        </section>
+
+        <!-- Stats Overview -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <div class="stat-icon resume">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>5</h3>
+                    <p>Resumes Created</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon cover-letter">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>3</h3>
+                    <p>Cover Letters</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon download">
+                    <i class="fas fa-download"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>12</h3>
+                    <p>Downloads</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon score">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>92/100</h3>
+                    <p>Avg. ATS Score</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="dashboard-grid">
+            <!-- My Resumes -->
+            <section class="dashboard-card resumes-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-file-alt"></i> My Resumes</h2>
+                    <button class="view-all-btn" onclick="viewAllResumes()">View All</button>
+                </div>
+                <div class="resumes-grid" id="resumesList">
+                    <!-- Resume Item 1 -->
+                    <div class="resume-item">
+                        <div class="resume-thumbnail">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="resume-info">
+                            <h3>Software Engineer Resume</h3>
+                            <p class="resume-meta">
+                                <span><i class="fas fa-clock"></i> Updated 2 days ago</span>
+                                <span class="score-badge good">Score: 95/100</span>
+                            </p>
+                        </div>
+                        <div class="resume-actions">
+                            <button onclick="editResume(1)" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="duplicateResume(1)" title="Duplicate">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button onclick="downloadResumeItem(1)" title="Download">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button onclick="deleteResumeItem(1)" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Resume Item 2 -->
+                    <div class="resume-item">
+                        <div class="resume-thumbnail">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="resume-info">
+                            <h3>Product Manager Resume</h3>
+                            <p class="resume-meta">
+                                <span><i class="fas fa-clock"></i> Updated 1 week ago</span>
+                                <span class="score-badge warning">Score: 78/100</span>
+                            </p>
+                        </div>
+                        <div class="resume-actions">
+                            <button onclick="editResume(2)"><i class="fas fa-edit"></i></button>
+                            <button onclick="duplicateResume(2)"><i class="fas fa-copy"></i></button>
+                            <button onclick="downloadResumeItem(2)"><i class="fas fa-download"></i></button>
+                            <button onclick="deleteResumeItem(2)"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Resume Item 3 -->
+                    <div class="resume-item">
+                        <div class="resume-thumbnail">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="resume-info">
+                            <h3>Marketing Manager Resume</h3>
+                            <p class="resume-meta">
+                                <span><i class="fas fa-clock"></i> Updated 2 weeks ago</span>
+                                <span class="score-badge good">Score: 88/100</span>
+                            </p>
+                        </div>
+                        <div class="resume-actions">
+                            <button onclick="editResume(3)"><i class="fas fa-edit"></i></button>
+                            <button onclick="duplicateResume(3)"><i class="fas fa-copy"></i></button>
+                            <button onclick="downloadResumeItem(3)"><i class="fas fa-download"></i></button>
+                            <button onclick="deleteResumeItem(3)"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="dashboard-card activity-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                </div>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon create">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Created "Software Engineer Resume"</h4>
+                            <p>2 days ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon download">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Downloaded resume as PDF</h4>
+                            <p>3 days ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon edit">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Updated "Product Manager Resume"</h4>
+                            <p>1 week ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon ai">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Used AI to generate summary</h4>
+                            <p>1 week ago</p>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon create">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Created cover letter for Google</h4>
+                            <p>2 weeks ago</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Tips -->
+            <section class="dashboard-card tips-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-lightbulb"></i> Pro Tips</h2>
+                </div>
+                <div class="tips-carousel">
+                    <div class="tip-card active">
+                        <h3>Optimize for ATS</h3>
+                        <p>Use keywords from the job description to increase your chances of passing ATS filters by 40%</p>
+                        <a href="blog.html" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resume Analytics -->
+            <section class="dashboard-card analytics-section">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-line"></i> Resume Performance</h2>
+                    <a href="analytics.html" class="view-all-btn">View Details</a>
+                </div>
+                <div class="analytics-overview">
+                    <canvas id="performanceChart" width="400" height="200"></canvas>
+                </div>
+                <div class="analytics-insights">
+                    <div class="insight-item">
+                        <span class="insight-label">Most Downloaded:</span>
+                        <span class="insight-value">Software Engineer Resume</span>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-label">Highest Score:</span>
+                        <span class="insight-value">95/100</span>
+                    </div>
+                    <div class="insight-item">
+                        <span class="insight-label">Total Views:</span>
+                        <span class="insight-value">47</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Resume Pro</span>
+                </div>
+                <p>Empowering job seekers with AI-powered resume building technology since 2025.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="templates.html">Templates</a></li>
+                    <li><a href="builder.html">Resume Builder</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="cover-letter.html">Resume Examples</a></li>
+                    <li><a href="blog.html">Career Blog</a></li>
+                    <li><a href="#">CV Writing Tips</a></li>
+                    <li><a href="faq.html">Interview Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AI Resume Pro. All rights reserved. | Designed with <i class="fas fa-heart"></i> for job seekers worldwide</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

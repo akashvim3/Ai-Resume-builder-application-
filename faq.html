@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Frequently Asked Questions</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/faq.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>AI Resume Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="templates.html">Templates</a></li>
+                <li><a href="builder.html">Build Resume</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button class="cta-btn" onclick="window.location.href='builder.html'">Get Started</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FAQ Hero -->
+    <section class="page-hero">
+        <h1>Frequently Asked Questions</h1>
+        <p>Find answers to common questions about AI Resume Pro</p>
+
+        <!-- Search Box -->
+        <div class="faq-search">
+            <i class="fas fa-search"></i>
+            <label for="faqSearch"></label><input type="text" id="faqSearch" placeholder="Search for answers...">
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="faq-categories">
+        <div class="categories-container">
+            <button class="category-btn active" data-category="all">
+                <i class="fas fa-th"></i> All Questions
+            </button>
+            <button class="category-btn" data-category="getting-started">
+                <i class="fas fa-rocket"></i> Getting Started
+            </button>
+            <button class="category-btn" data-category="features">
+                <i class="fas fa-star"></i> Features
+            </button>
+            <button class="category-btn" data-category="pricing">
+                <i class="fas fa-dollar-sign"></i> Pricing
+            </button>
+            <button class="category-btn" data-category="technical">
+                <i class="fas fa-cog"></i> Technical
+            </button>
+            <button class="category-btn" data-category="account">
+                <i class="fas fa-user"></i> Account
+            </button>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="faq-content">
+        <div class="faq-container">
+            <!-- Getting Started -->
+            <div class="faq-category" data-category="getting-started">
+                <h2><i class="fas fa-rocket"></i> Getting Started</h2>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I create my first resume?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Creating your first resume is simple:</p>
+                        <ol>
+                            <li>Click the "Build Resume" button in the navigation menu</li>
+                            <li>Fill in your personal information, starting with your name and contact details</li>
+                            <li>Add your work experience, education, and skills</li>
+                            <li>Use our AI features to enhance your content</li>
+                            <li>Preview your resume in real-time</li>
+                            <li>Download as PDF, DOCX, or TXT format</li>
+                        </ol>
+                        <p>The entire process takes about 5-10 minutes!</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do I need to create an account?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No account is required to start building your resume! Your data is automatically saved in your browser's local storage. However, creating a free account allows you to:</p>
+                        <ul>
+                            <li>Access your resumes from any device</li>
+                            <li>Save multiple resume versions</li>
+                            <li>Track your job applications</li>
+                            <li>Get personalized AI recommendations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What information do I need to prepare?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Before you start, gather the following information:</p>
+                        <ul>
+                            <li>Contact information (email, phone, location)</li>
+                            <li>Work experience details (company, title, dates, responsibilities)</li>
+                            <li>Education history (degree, school, graduation date)</li>
+                            <li>Skills relevant to your target role</li>
+                            <li>Certifications or professional licenses</li>
+                            <li>Optional: Projects, publications, or awards</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I import my existing resume?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! You can import your existing resume in several ways:</p>
+                        <ul>
+                            <li>Upload a PDF or DOCX file - our AI will extract the content</li>
+                            <li>Copy and paste from your current resume</li>
+                            <li>Import from LinkedIn (coming soon)</li>
+                        </ul>
+                        <p>After importing, you can edit and enhance your resume using our AI tools.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="faq-category" data-category="features">
+                <h2><i class="fas fa-star"></i> Features</h2>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How does the AI content generation work?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our AI content generator uses advanced GPT-4 technology to create professional resume content:</p>
+                        <ul>
+                            <li><strong>Professional Summaries:</strong> AI analyzes your job title and experience to write compelling summaries</li>
+                            <li><strong>Bullet Points:</strong> Generates achievement-focused bullet points with action verbs</li>
+                            <li><strong>Skills Suggestions:</strong> Recommends relevant skills based on your industry</li>
+                            <li><strong>Keyword Optimization:</strong> Identifies and suggests keywords from job descriptions</li>
+                        </ul>
+                        <p>You can always edit the AI-generated content to match your personal style.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What is ATS and why is it important?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>ATS (Applicant Tracking System)</strong> is software used by 98% of Fortune 500 companies to filter resumes before a human sees them.</p>
+                        <p><strong>Why it matters:</strong></p>
+                        <ul>
+                            <li>75% of resumes never reach human recruiters due to ATS filters</li>
+                            <li>ATS scans for specific keywords, formatting, and structure</li>
+                            <li>Our templates are ATS-optimized with a 98% pass rate</li>
+                        </ul>
+                        <p><strong>Our ATS features:</strong></p>
+                        <ul>
+                            <li>Real-time ATS compatibility checker</li>
+                            <li>Keyword density analysis</li>
+                            <li>Formatting validation</li>
+                            <li>Score optimization suggestions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How does the resume scoring system work?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our AI-powered scoring system evaluates your resume across 23+ criteria:</p>
+                        <ul>
+                            <li><strong>Content Quality (40%):</strong> Clarity, achievements, quantifiable results</li>
+                            <li><strong>Keyword Optimization (25%):</strong> Industry-relevant keywords and phrases</li>
+                            <li><strong>Formatting (20%):</strong> ATS compatibility, visual appeal, readability</li>
+                            <li><strong>Completeness (15%):</strong> All essential sections included</li>
+                        </ul>
+                        <p>Scores of 80+ are considered excellent and have a 3x higher interview rate.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I customize the templates?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! Our templates are fully customizable:</p>
+                        <ul>
+                            <li>Change colors, fonts, and layouts</li>
+                            <li>Reorder sections to highlight your strengths</li>
+                            <li>Add or remove sections as needed</li>
+                            <li>Adjust spacing and margins</li>
+                            <li>Choose from 50+ professionally designed templates</li>
+                        </ul>
+                        <p>All customizations maintain ATS compatibility.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What export formats are available?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You can export your resume in multiple formats:</p>
+                        <ul>
+                            <li><strong>PDF:</strong> Best for most job applications (print-ready, ATS-friendly)</li>
+                            <li><strong>DOCX:</strong> Editable Word document for further customization</li>
+                            <li><strong>TXT:</strong> Plain text version for online application forms</li>
+                            <li><strong>Shareable Link:</strong> Create a custom URL to share your resume</li>
+                        </ul>
+                        <p>All formats maintain proper formatting and ATS compatibility.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing -->
+            <div class="faq-category" data-category="pricing">
+                <h2><i class="fas fa-dollar-sign"></i> Pricing</h2>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is AI Resume Pro really free?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Yes, 100% free!</strong> All core features are completely free with no credit card required:</p>
+                        <ul>
+                            <li>✅ Unlimited resume creation</li>
+                            <li>✅ AI content generation</li>
+                            <li>✅ All templates</li>
+                            <li>✅ ATS checker and scoring</li>
+                            <li>✅ Multiple export formats</li>
+                            <li>✅ Real-time preview</li>
+                        </ul>
+                        <p>We may offer premium features in the future, but the core platform will always remain free.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Are there any hidden charges?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>No hidden charges whatsoever! There are no:</p>
+                        <ul>
+                            <li>❌ Trial periods that convert to paid subscriptions</li>
+                            <li>❌ Download limits or fees</li>
+                            <li>❌ Watermarks on free resumes</li>
+                            <li>❌ Forced upgrades to access features</li>
+                        </ul>
+                        <p>Everything you see is included for free, forever.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do you make money if it's free?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Great question! We're committed to keeping the core platform free. Our future revenue model may include:</p>
+                        <ul>
+                            <li>Optional premium templates</li>
+                            <li>Advanced career coaching services</li>
+                            <li>Partnership programs with recruiters</li>
+                            <li>Enterprise solutions for organizations</li>
+                        </ul>
+                        <p>But the resume builder itself will always be free!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical -->
+            <div class="faq-category" data-category="technical">
+                <h2><i class="fas fa-cog"></i> Technical</h2>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Which browsers are supported?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>AI Resume Pro works on all modern browsers:</p>
+                        <ul>
+                            <li>✅ Chrome 90+</li>
+                            <li>✅ Firefox 88+</li>
+                            <li>✅ Safari 14+</li>
+                            <li>✅ Edge 90+</li>
+                            <li>✅ Opera 76+</li>
+                        </ul>
+                        <p>We recommend using the latest version of your browser for the best experience. Internet Explorer is not supported.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I use it on my mobile device?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! Our platform is fully responsive and works on:</p>
+                        <ul>
+                            <li>📱 Smartphones (iOS and Android)</li>
+                            <li>📱 Tablets (iPad, Android tablets)</li>
+                            <li>💻 Laptops and desktops</li>
+                        </ul>
+                        <p>However, we recommend using a desktop or laptop for the best editing experience, especially for longer resumes.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Is my data secure and private?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p><strong>Absolutely secure!</strong> Your privacy is our top priority:</p>
+                        <ul>
+                            <li>🔒 All data is stored locally in your browser</li>
+                            <li>🔒 We never upload or access your resume data</li>
+                            <li>🔒 No server storage or cloud syncing (unless you create an account)</li>
+                            <li>🔒 SSL encryption for all connections</li>
+                            <li>🔒 No tracking or analytics on your personal data</li>
+                        </ul>
+                        <p>You have complete control over your data. You can clear it anytime from your browser settings.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What if I accidentally close the browser?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Don't worry! Your work is automatically saved:</p>
+                        <ul>
+                            <li>Auto-save happens every time you make a change</li>
+                            <li>Data persists in browser local storage</li>
+                            <li>Simply return to the builder to continue where you left off</li>
+                        </ul>
+                        <p><strong>Pro tip:</strong> For extra safety, click the "Save" button regularly or create a free account to sync across devices.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Why isn't the AI generating content?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>If AI generation isn't working, try these solutions:</p>
+                        <ol>
+                            <li>Make sure you've filled in your job title first</li>
+                            <li>Check your internet connection</li>
+                            <li>Clear your browser cache and reload</li>
+                            <li>Try a different browser</li>
+                            <li>Disable browser extensions that might block scripts</li>
+                        </ol>
+                        <p>If the issue persists, <a href="contact.html">contact our support team</a>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account -->
+            <div class="faq-category" data-category="account">
+                <h2><i class="fas fa-user"></i> Account & Settings</h2>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I create an account?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Creating an account is optional but recommended:</p>
+                        <ol>
+                            <li>Click "Sign Up" in the top right corner</li>
+                            <li>Enter your email and create a password</li>
+                            <li>Verify your email address</li>
+                            <li>Your existing resumes will be synced automatically</li>
+                        </ol>
+                        <p>Account benefits include cloud storage, multi-device access, and advanced analytics.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Can I delete my account?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, you can delete your account anytime:</p>
+                        <ol>
+                            <li>Go to Settings > Account</li>
+                            <li>Scroll to "Delete Account"</li>
+                            <li>Confirm deletion</li>
+                        </ol>
+                        <p><strong>Warning:</strong> This action is permanent and will delete all your resumes, cover letters, and analytics data.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How do I change my password?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>To change your password:</p>
+                        <ol>
+                            <li>Click your profile icon > Settings</li>
+                            <li>Go to "Security" tab</li>
+                            <li>Click "Change Password"</li>
+                            <li>Enter current password and new password</li>
+                            <li>Click "Update Password"</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Still Have Questions -->
+    <section class="contact-cta">
+        <h2>Still have questions?</h2>
+        <p>Can't find what you're looking for? Our support team is here to help!</p>
+        <div class="cta-buttons">
+            <button class="btn-primary" onclick="window.location.href='contact.html'">
+                <i class="fas fa-envelope"></i> Contact Support
+            </button>
+            <button class="btn-secondary" onclick="openLiveChat()">
+                <i class="fas fa-comments"></i> Live Chat
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Resume Pro</span>
+                </div>
+                <p>Empowering job seekers with AI-powered resume building technology since 2025.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="templates.html">Templates</a></li>
+                    <li><a href="builder.html">Resume Builder</a></li>
+                    <li><a href="cover-letter.html">Cover Letter</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="blog.html">Career Blog</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="help.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AI Resume Pro. All rights reserved. | Designed with <i class="fas fa-heart"></i> for job seekers worldwide</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/faq.js"></script>
+</body>
+</html>

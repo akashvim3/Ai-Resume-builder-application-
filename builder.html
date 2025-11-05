@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Resume - AI Resume Builder</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/builder.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="builder-page">
+    <!-- Builder Navigation -->
+    <nav class="builder-nav">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <i class="fas fa-brain"></i>
+                <span>AI Resume Pro</span>
+            </div>
+            <div class="builder-actions">
+                <div class="resume-score-badge">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Score: <strong id="resumeScore">0</strong>/100</span>
+                </div>
+                <button class="btn-secondary" onclick="saveResume()">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button class="btn-primary" onclick="downloadResume()">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Builder Container -->
+    <div class="builder-container">
+        <!-- Sidebar Controls -->
+        <aside class="builder-sidebar">
+            <div class="sidebar-header">
+                <h3>Resume Builder</h3>
+                <p>Fill in your details below</p>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="progress-indicator">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p><span id="progressPercent">0</span>% Complete</p>
+            </div>
+
+            <!-- Section Tabs -->
+            <div class="section-tabs">
+                <button class="tab-btn active" data-section="personal">
+                    <i class="fas fa-user"></i> Personal Info
+                </button>
+                <button class="tab-btn" data-section="summary">
+                    <i class="fas fa-align-left"></i> Summary
+                </button>
+                <button class="tab-btn" data-section="experience">
+                    <i class="fas fa-briefcase"></i> Experience
+                </button>
+                <button class="tab-btn" data-section="education">
+                    <i class="fas fa-graduation-cap"></i> Education
+                </button>
+                <button class="tab-btn" data-section="skills">
+                    <i class="fas fa-cogs"></i> Skills
+                </button>
+                <button class="tab-btn" data-section="projects">
+                    <i class="fas fa-project-diagram"></i> Projects
+                </button>
+                <button class="tab-btn" data-section="certifications">
+                    <i class="fas fa-certificate"></i> Certifications
+                </button>
+            </div>
+
+            <!-- Forms Container -->
+            <div class="forms-container">
+                <!-- Personal Information -->
+                <div class="form-section active" id="personal-section">
+                    <h3>Personal Information</h3>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <label for="fullName"></label><input type="text" id="fullName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Professional Title *</label>
+                        <label for="jobTitle"></label><input type="text" id="jobTitle" placeholder="e.g., Software Engineer">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <label for="email"></label><input type="email" id="email" placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone *</label>
+                            <label for="phone"></label><input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <label for="location"></label><input type="text" id="location" placeholder="City, Country">
+                        </div>
+                        <div class="form-group">
+                            <label>LinkedIn</label>
+                            <label for="linkedin"></label><input type="url" id="linkedin" placeholder="linkedin.com/in/username">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Portfolio/Website</label>
+                        <label for="website"></label><input type="url" id="website" placeholder="www.yourwebsite.com">
+                    </div>
+                </div>
+
+                <!-- Professional Summary -->
+                <div class="form-section" id="summary-section">
+                    <h3>Professional Summary</h3>
+                    <div class="ai-assist-header">
+                        <p>Write a compelling summary or use AI to generate one</p>
+                        <button class="ai-btn" onclick="generateSummary()">
+                            <i class="fas fa-magic"></i> Generate with AI
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label>Summary</label>
+                        <label for="summary"></label><textarea id="summary" rows="6" placeholder="Write a brief professional summary highlighting your key achievements and expertise..."></textarea>
+                        <span class="char-count"><span id="summaryCount">0</span>/500 characters</span>
+                    </div>
+                </div>
+
+                <!-- Work Experience -->
+                <div class="form-section" id="experience-section">
+                    <h3>Work Experience</h3>
+                    <div id="experienceContainer">
+                        <!-- Experience entries will be added here -->
+                    </div>
+                    <button class="add-btn" onclick="addExperience()">
+                        <i class="fas fa-plus"></i> Add Experience
+                    </button>
+                </div>
+
+                <!-- Education -->
+                <div class="form-section" id="education-section">
+                    <h3>Education</h3>
+                    <div id="educationContainer">
+                        <!-- Education entries will be added here -->
+                    </div>
+                    <button class="add-btn" onclick="addEducation()">
+                        <i class="fas fa-plus"></i> Add Education
+                    </button>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section" id="skills-section">
+                    <h3>Skills</h3>
+                    <div class="ai-assist-header">
+                        <p>Add your skills or get AI suggestions</p>
+                        <button class="ai-btn" onclick="suggestSkills()">
+                            <i class="fas fa-lightbulb"></i> Suggest Skills
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label>Add Skill</label>
+                        <div class="skill-input-wrapper">
+                            <label for="skillInput"></label><input type="text" id="skillInput" placeholder="e.g., JavaScript, Project Management">
+                            <button onclick="addSkill()">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="skills-container" id="skillsContainer">
+                        <!-- Skills will be added here -->
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-section" id="projects-section">
+                    <h3>Projects</h3>
+                    <div id="projectsContainer">
+                        <!-- Projects will be added here -->
+                    </div>
+                    <button class="add-btn" onclick="addProject()">
+                        <i class="fas fa-plus"></i> Add Project
+                    </button>
+                </div>
+
+                <!-- Certifications -->
+                <div class="form-section" id="certifications-section">
+                    <h3>Certifications</h3>
+                    <div id="certificationsContainer">
+                        <!-- Certifications will be added here -->
+                    </div>
+                    <button class="add-btn" onclick="addCertification()">
+                        <i class="fas fa-plus"></i> Add Certification
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Live Preview -->
+        <main class="builder-preview">
+            <div class="preview-header">
+                <h3>Live Preview</h3>
+                <div class="preview-actions">
+                    <button class="icon-btn" onclick="zoomOut()">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <button class="icon-btn" onclick="zoomIn()">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="icon-btn" onclick="changeTemplate()">
+                        <i class="fas fa-palette"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="preview-container" id="previewContainer">
+                <div class="resume-preview" id="resumePreview">
+                    <!-- Resume preview will be rendered here -->
+                    <div class="resume-header">
+                        <h1 id="preview-name">Your Name</h1>
+                        <h3 id="preview-title">Professional Title</h3>
+                        <div class="contact-info">
+                            <span id="preview-email"></span>
+                            <span id="preview-phone"></span>
+                            <span id="preview-location"></span>
+                        </div>
+                    </div>
+
+                    <div class="resume-section" id="preview-summary-section" style="display:none;">
+                        <h2>Professional Summary</h2>
+                        <p id="preview-summary"></p>
+                    </div>
+
+                    <div class="resume-section" id="preview-experience-section" style="display:none;">
+                        <h2>Work Experience</h2>
+                        <div id="preview-experience"></div>
+                    </div>
+
+                    <div class="resume-section" id="preview-education-section" style="display:none;">
+                        <h2>Education</h2>
+                        <div id="preview-education"></div>
+                    </div>
+
+                    <div class="resume-section" id="preview-skills-section" style="display:none;">
+                        <h2>Skills</h2>
+                        <div class="skills-grid" id="preview-skills"></div>
+                    </div>
+
+                    <div class="resume-section" id="preview-projects-section" style="display:none;">
+                        <h2>Projects</h2>
+                        <div id="preview-projects"></div>
+                    </div>
+
+                    <div class="resume-section" id="preview-certifications-section" style="display:none;">
+                        <h2>Certifications</h2>
+                        <div id="preview-certifications"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI Assistant Panel -->
+        <aside class="ai-panel" id="aiPanel">
+            <div class="ai-panel-header">
+                <h3><i class="fas fa-robot"></i> AI Assistant</h3>
+                <button class="close-btn" onclick="closeAIPanel()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="ai-panel-content">
+                <div class="ai-feature-tabs">
+                    <button class="ai-tab active" data-feature="suggestions">Suggestions</button>
+                    <button class="ai-tab" data-feature="keywords">Keywords</button>
+                    <button class="ai-tab" data-feature="score">Score</button>
+                </div>
+
+                <div class="ai-content active" id="suggestions-content">
+                    <h4>AI Suggestions</h4>
+                    <div class="suggestions-list" id="suggestionsList">
+                        <p class="empty-state">Fill in your information to get AI-powered suggestions</p>
+                    </div>
+                </div>
+
+                <div class="ai-content" id="keywords-content">
+                    <h4>Keyword Analysis</h4>
+                    <div class="keyword-input">
+                        <label for="jobDescription"></label><textarea placeholder="Paste job description here..." id="jobDescription" rows="4"></textarea>
+                        <button class="ai-btn" onclick="analyzeKeywords()">
+                            <i class="fas fa-search"></i> Analyze
+                        </button>
+                    </div>
+                    <div class="keywords-result" id="keywordsResult"></div>
+                </div>
+
+                <div class="ai-content" id="score-content">
+                    <h4>Resume Score</h4>
+                    <div class="score-display">
+                        <div class="score-circle-large">
+                            <svg viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="#e0e0e0" stroke-width="12"/>
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="#4CAF50" stroke-width="12"
+                                        id="scoreCircle" stroke-dasharray="339.3" stroke-dashoffset="339.3"
+                                        transform="rotate(-90 60 60)"/>
+                            </svg>
+                            <div class="score-text-large">
+                                <span id="scoreNumber">0</span>
+                                <span class="score-max">/100</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="score-breakdown" id="scoreBreakdown">
+                        <!-- Score breakdown will be shown here -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- AI Toggle Button -->
+    <button class="ai-toggle-btn" onclick="toggleAIPanel()">
+        <i class="fas fa-robot"></i>
+        <span>AI Assistant</span>
+    </button>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/resume-builder.js"></script>
+    <script src="assets/js/ai-engine.js"></script>
+</body>
+</html>

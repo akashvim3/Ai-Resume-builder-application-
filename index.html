@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder - Create Professional Resumes in Minutes</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>AI Resume Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="templates.html">Templates</a></li>
+                <li><a href="builder.html">Build Resume</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button class="cta-btn" onclick="window.location.href='builder.html'">Get Started</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Build Your Professional Resume with <span class="gradient-text">AI Power</span></h1>
+                <p>Create ATS-friendly resumes in minutes with our advanced AI technology. Get hired faster with intelligent suggestions, keyword optimization, and real-time scoring.</p>
+                <div class="hero-buttons">
+                    <button class="primary-btn" onclick="window.location.href='builder.html'">
+                        <i class="fas fa-rocket"></i> Create Resume Now
+                    </button>
+                    <button class="secondary-btn" onclick="window.location.href='templates.html'">
+                        <i class="fas fa-eye"></i> View Templates
+                    </button>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h3>1.4M+</h3>
+                        <p>Users</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p>ATS Score</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5Min</h3>
+                        <p>Average Time</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="resume-preview-card">
+                    <div class="card-header"></div>
+                    <div class="card-content">
+                        <div class="line"></div>
+                        <div class="line short"></div>
+                        <div class="line"></div>
+                        <div class="line medium"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Overview -->
+    <section class="features-overview">
+        <h2>Powerful AI Features</h2>
+        <p class="section-subtitle">Everything you need to create the perfect resume</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>AI Content Generator</h3>
+                <p>Generate professional bullet points and summaries tailored to your industry and role with advanced GPT technology.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Keyword Targeting</h3>
+                <p>Automatically scan job descriptions and optimize your resume with must-have keywords for ATS compatibility.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Real-Time Scoring</h3>
+                <p>Get instant feedback with our AI resume checker that analyzes 23+ criteria points to maximize your success rate.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>ATS-Friendly Templates</h3>
+                <p>Choose from professionally designed templates optimized to pass Applicant Tracking Systems with ease.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Skills Explorer</h3>
+                <p>Discover relevant skills recommendations based on your experience and target role to strengthen your profile.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+                <h3>Multiple Export Options</h3>
+                <p>Download your resume as PDF, DOCX, or TXT. Share with a custom URL or print directly from the platform.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <h2>How It Works</h2>
+        <p class="section-subtitle">Create your professional resume in 3 simple steps</p>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">01</div>
+                <div class="step-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>Enter Your Information</h3>
+                <p>Fill in your personal details, work experience, education, and skills with our intuitive form interface.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <div class="step-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI Optimization</h3>
+                <p>Let our AI analyze and enhance your content with professional suggestions and keyword optimization.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <div class="step-icon">
+                    <i class="fas fa-download"></i>
+                </div>
+                <h3>Download & Apply</h3>
+                <p>Export your polished, ATS-friendly resume and start applying to your dream jobs with confidence.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2>What Our Users Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"This AI resume builder is incredible! I got 3 interview calls within a week of using it. The keyword targeting feature really works!"</p>
+                <div class="testimonial-author">
+                    <h4>Sarah Johnson</h4>
+                    <span>Software Engineer</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"The AI suggestions helped me articulate my achievements better. My resume went from average to outstanding in minutes!"</p>
+                <div class="testimonial-author">
+                    <h4>Michael Chen</h4>
+                    <span>Marketing Manager</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>"Professional templates and easy to use. The real-time scoring helped me understand exactly what recruiters are looking for."</p>
+                <div class="testimonial-author">
+                    <h4>Emily Rodriguez</h4>
+                    <span>UX Designer</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Build Your Future?</h2>
+        <p>Join 1.4 million professionals who trust AI Resume Pro</p>
+        <button class="cta-large-btn" onclick="window.location.href='builder.html'">
+            <i class="fas fa-rocket"></i> Start Building Now - It's Free
+        </button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Resume Pro</span>
+                </div>
+                <p>Empowering job seekers with AI-powered resume building technology since 2025.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="templates.html">Templates</a></li>
+                    <li><a href="builder.html">Resume Builder</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="cover-letter.html">Resume Examples</a></li>
+                    <li><a href="blog.html">Career Blog</a></li>
+                    <li><a href="#">CV Writing Tips</a></li>
+                    <li><a href="faq.html">Interview Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AI Resume Pro. All rights reserved. | Designed with <i class="fas fa-heart"></i> for job seekers worldwide</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

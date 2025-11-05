@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analytics - Track Your Success</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/analytics.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>AI Resume Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Index</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="builder.html">Create Resume</a></li>
+                <li><a href="cover-letter.html">Cover Letter</a></li>
+                <li><a href="analytics.html" class="active">Analytics</a></li>
+            </ul>
+            <div class="user-menu">
+                <button class="user-btn">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Akash Vimal</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Analytics Container -->
+    <div class="analytics-container">
+        <!-- Header -->
+        <section class="analytics-header">
+            <h1><i class="fas fa-chart-line"></i> Resume Analytics</h1>
+            <p>Track your resume performance and job application success</p>
+            <div class="date-filter">
+                <button class="filter-btn active" data-period="7">Last 7 Days</button>
+                <button class="filter-btn" data-period="30">Last 30 Days</button>
+                <button class="filter-btn" data-period="90">Last 3 Months</button>
+                <button class="filter-btn" data-period="365">Last Year</button>
+            </div>
+        </section>
+
+        <!-- Key Metrics -->
+        <section class="key-metrics">
+            <div class="metric-card">
+                <div class="metric-icon blue">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>23</h3>
+                    <p>Applications Sent</p>
+                    <span class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i> 12% vs last period
+                    </span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon green">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>156</h3>
+                    <p>Resume Views</p>
+                    <span class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i> 34% vs last period
+                    </span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon purple">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>8</h3>
+                    <p>Interview Invites</p>
+                    <span class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i> 60% vs last period
+                    </span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-icon orange">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>34.8%</h3>
+                    <p>Response Rate</p>
+                    <span class="metric-change positive">
+                        <i class="fas fa-arrow-up"></i> 8% vs last period
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <!-- Application Trend Chart -->
+            <div class="chart-card full-width">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-area"></i> Application Trend</h3>
+                    <label>
+                        <select class="chart-filter">
+                            <option>Applications</option>
+                            <option>Interviews</option>
+                            <option>Offers</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Resume Performance -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-file-alt"></i> Resume Performance</h3>
+                </div>
+                <div class="resume-performance-list">
+                    <div class="performance-item">
+                        <div class="resume-name">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Software Engineer Resume</span>
+                        </div>
+                        <div class="performance-stats">
+                            <span class="stat">95 score</span>
+                            <span class="stat">12 views</span>
+                            <span class="stat">5 downloads</span>
+                        </div>
+                        <div class="performance-bar">
+                            <div class="bar-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+
+                    <div class="performance-item">
+                        <div class="resume-name">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Product Manager Resume</span>
+                        </div>
+                        <div class="performance-stats">
+                            <span class="stat">78 score</span>
+                            <span class="stat">8 views</span>
+                            <span class="stat">3 downloads</span>
+                        </div>
+                        <div class="performance-bar">
+                            <div class="bar-fill warning" style="width: 78%"></div>
+                        </div>
+                    </div>
+
+                    <div class="performance-item">
+                        <div class="resume-name">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Marketing Manager Resume</span>
+                        </div>
+                        <div class="performance-stats">
+                            <span class="stat">88 score</span>
+                            <span class="stat">15 views</span>
+                            <span class="stat">7 downloads</span>
+                        </div>
+                        <div class="performance-bar">
+                            <div class="bar-fill" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industry Breakdown -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-pie"></i> Applications by Industry</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="industryChart"></canvas>
+                </div>
+                <div class="industry-legend">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #6366f1;"></span>
+                        <span>Technology (42%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #10b981;"></span>
+                        <span>Finance (23%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #f59e0b;"></span>
+                        <span>Healthcare (18%)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #ec4899;"></span>
+                        <span>Other (17%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Response Time Analysis -->
+            <div class="chart-card full-width">
+                <div class="chart-header">
+                    <h3><i class="fas fa-clock"></i> Average Response Time by Company</h3>
+                </div>
+                <div class="response-time-chart">
+                    <div class="response-item">
+                        <span class="company-name">Google</span>
+                        <div class="response-bar-container">
+                            <div class="response-bar" style="width: 85%;">
+                                <span>12 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="response-item">
+                        <span class="company-name">Microsoft</span>
+                        <div class="response-bar-container">
+                            <div class="response-bar" style="width: 60%;">
+                                <span>8 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="response-item">
+                        <span class="company-name">Amazon</span>
+                        <div class="response-bar-container">
+                            <div class="response-bar" style="width: 40%;">
+                                <span>5 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="response-item">
+                        <span class="company-name">Apple</span>
+                        <div class="response-bar-container">
+                            <div class="response-bar" style="width: 75%;">
+                                <span>10 days</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="response-item">
+                        <span class="company-name">Meta</span>
+                        <div class="response-bar-container">
+                            <div class="response-bar" style="width: 50%;">
+                                <span>7 days</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job Application Tracker -->
+        <section class="job-tracker-section">
+            <div class="section-header">
+                <h2><i class="fas fa-list-check"></i> Job Application Tracker</h2>
+                <button class="btn-primary" onclick="addApplication()">
+                    <i class="fas fa-plus"></i> Add Application
+                </button>
+            </div>
+            <div class="tracker-table-container">
+                <table class="tracker-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Position</th>
+                            <th>Date Applied</th>
+                            <th>Status</th>
+                            <th>Resume Used</th>
+                            <th>Next Action</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="company-cell">
+                                    <div class="company-logo">G</div>
+                                    <span>Google</span>
+                                </div>
+                            </td>
+                            <td>Senior Software Engineer</td>
+                            <td>Oct 12, 2025</td>
+                            <td><span class="status-badge interview">Interview</span></td>
+                            <td>Software Engineer Resume</td>
+                            <td>Technical Interview - Oct 20</td>
+                            <td>
+                                <button class="action-btn" onclick="editApplication(1)">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="action-btn" onclick="deleteApplication(1)">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="company-cell">
+                                    <div class="company-logo">M</div>
+                                    <span>Microsoft</span>
+                                </div>
+                            </td>
+                            <td>Product Manager</td>
+                            <td>Oct 10, 2025</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>Product Manager Resume</td>
+                            <td>Awaiting Response</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="company-cell">
+                                    <div class="company-logo">A</div>
+                                    <span>Amazon</span>
+                                </div>
+                            </td>
+                            <td>Software Development Engineer</td>
+                            <td>Oct 8, 2025</td>
+                            <td><span class="status-badge rejected">Rejected</span></td>
+                            <td>Software Engineer Resume</td>
+                            <td>-</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="company-cell">
+                                    <div class="company-logo">A</div>
+                                    <span>Apple</span>
+                                </div>
+                            </td>
+                            <td>UX Designer</td>
+                            <td>Oct 5, 2025</td>
+                            <td><span class="status-badge offer">Offer</span></td>
+                            <td>Designer Resume</td>
+                            <td>Negotiate Offer</td>
+                            <td>
+                                <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                <button class="action-btn"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Insights & Recommendations -->
+        <section class="insights-section">
+            <h2><i class="fas fa-lightbulb"></i> Insights & Recommendations</h2>
+            <div class="insights-grid">
+                <div class="insight-card success">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Great Response Rate!</h3>
+                    <p>Your 34.8% response rate is 12% higher than the average. Keep using relevant keywords!</p>
+                </div>
+                <div class="insight-card warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Improve ATS Score</h3>
+                    <p>Your Product Manager resume scored 78/100. Add more industry-specific keywords to improve it.</p>
+                    <button class="insight-action" onclick="window.location.href='builder.html'">Optimize Now</button>
+                </div>
+                <div class="insight-card info">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Peak Application Time</h3>
+                    <p>Your applications sent on Tuesdays have a 45% higher response rate. Consider timing your applications.</p>
+                </div>
+                <div class="insight-card success">
+                    <i class="fas fa-star"></i>
+                    <h3>Top Performing Resume</h3>
+                    <p>Your Software Engineer resume has the highest view-to-interview conversion rate at 41.7%.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Resume Pro</span>
+                </div>
+                <p>Empowering job seekers with AI-powered resume building technology since 2025.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="templates.html">Templates</a></li>
+                    <li><a href="builder.html">Resume Builder</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="cover-letter.html">Resume Examples</a></li>
+                    <li><a href="blog.html">Career Blog</a></li>
+                    <li><a href="#">CV Writing Tips</a></li>
+                    <li><a href="faq.html">Interview Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AI Resume Pro. All rights reserved. | Designed with <i class="fas fa-heart"></i> for job seekers worldwide</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/analytics.js"></script>
+    <!-- Chart.js Library for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

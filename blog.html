@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Blog - Resume Tips & Job Search Advice</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/blog.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>AI Resume Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="templates.html">Templates</a></li>
+                <li><a href="builder.html">Build Resume</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <button class="cta-btn" onclick="window.location.href='builder.html'">Get Started</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Hero -->
+    <section class="page-hero">
+        <h1>Career Insights & Resume Tips</h1>
+        <p>Expert advice to accelerate your career success</p>
+    </section>
+
+    <!-- Featured Post -->
+    <section class="featured-post-section">
+        <div class="featured-post">
+            <div class="featured-image">
+                <span class="featured-badge">Featured</span>
+                <img src="https://placehold.co/800x400/6366f1/white?text=Featured+Article" alt="Featured">
+            </div>
+            <div class="featured-content">
+                <div class="post-meta">
+                    <span class="category resume">Resume Tips</span>
+                    <span class="read-time"><i class="fas fa-clock"></i> 8 min read</span>
+                    <span class="post-date">Oct 15, 2025</span>
+                </div>
+                <h2>10 ATS Resume Secrets That Actually Work in 2025</h2>
+                <p>Discover the proven strategies to beat Applicant Tracking Systems and land more interviews. Learn from hiring managers what they really look for in resumes.</p>
+                <button class="read-more-btn" onclick="openArticle(1)">
+                    Read Full Article <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="blog-categories">
+        <div class="categories-container">
+            <button class="category-filter-btn active" data-category="all">
+                <i class="fas fa-th"></i> All Posts
+            </button>
+            <button class="category-filter-btn" data-category="resume">
+                <i class="fas fa-file-alt"></i> Resume Tips
+            </button>
+            <button class="category-filter-btn" data-category="interview">
+                <i class="fas fa-comments"></i> Interview Prep
+            </button>
+            <button class="category-filter-btn" data-category="career">
+                <i class="fas fa-briefcase"></i> Career Advice
+            </button>
+            <button class="category-filter-btn" data-category="job-search">
+                <i class="fas fa-search"></i> Job Search
+            </button>
+            <button class="category-filter-btn" data-category="ai">
+                <i class="fas fa-robot"></i> AI Tools
+            </button>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="blog-section">
+        <div class="blog-grid">
+            <!-- Blog Post 1 -->
+            <article class="blog-card" data-category="resume">
+                <div class="blog-image">
+                    <img src="https://placehold.co/400x250/10b981/white?text=Resume+Keywords" alt="Resume Keywords">
+                    <span class="category-badge resume">Resume Tips</span>
+                </div>
+                <div class="blog-content">
+                    <div class="post-meta">
+                        <span class="read-time"><i class="fas fa-clock"></i> 6 min</span>
+                        <span class="post-date">Oct 14, 2025</span>
+                    </div>
+                    <h3>How to Choose the Right Keywords for Your Resume</h3>
+                    <p>Learn how to identify and incorporate industry-specific keywords that will help your resume pass ATS filters and catch recruiters' attention.</p>
+                    <button class="read-more-btn small" onclick="openArticle(2)">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Blog Post 2 -->
+            <article class="blog-card" data-category="interview">
+                <div class="blog-image">
+                    <img src="https://placehold.co/400x250/f59e0b/white?text=Interview+Tips" alt="Interview Tips">
+                    <span class="category-badge interview">Interview Prep</span>
+                </div>
+                <div class="blog-content">
+                    <div class="post-meta">
+                        <span class="read-time"><i class="fas fa-clock"></i> 10 min</span>
+                        <span class="post-date">Oct 12, 2025</span>
+                    </div>
+                    <h3>50 Most Common Interview Questions and Best Answers</h3>
+                    <p>Prepare for your next interview with expert-crafted answers to the questions hiring managers ask most frequently.</p>
+                    <button class="read-more-btn small" onclick="openArticle(3)">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Blog Post 3 -->
+            <article class="blog-card" data-category="career">
+                <div class="blog-image">
+                    <img src="https://placehold.co/400x250/ec4899/white?text=Career+Growth" alt="Career Growth">
+                    <span class="category-badge career">Career Advice</span>
+                </div>
+                <div class="blog-content">
+                    <div class="post-meta">
+                        <span class="read-time"><i class="fas fa-clock"></i> 7 min</span>
+                        <span class="post-date">Oct 10, 2025</span>
+                    </div>
+                    <h3>5 Signs It's Time to Switch Careers (And How to Do It)</h3>
+                    <p>Feeling stuck in your current role? Discover the telltale signs that it's time for a career change and actionable steps to make the transition.</p>
+                    <button class="read-more-btn small" onclick="openArticle(4)">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Blog Post 4 -->
+            <article class="blog-card" data-category="ai">
+                <div class="blog-image">
+                    <img src="https://placehold.co/400x250/8b5cf6/white?text=AI+Tools" alt="AI Tools">
+                    <span class="category-badge ai">AI Tools</span>
+                </div>
+                <div class="blog-content">
+                    <div class="post-meta">
+                        <span class="read-time"><i class="fas fa-clock"></i> 5 min</span>
+                        <span class="post-date">Oct 8, 2025</span>
+                    </div>
+                    <h3>Using AI to Write Better Resume Bullet Points</h3>
+                    <p>Leverage artificial intelligence to transform ordinary job descriptions into achievement-focused bullet points that impress recruiters.</p>
+                    <button class="read-more-btn small" onclick="openArticle(5)">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Blog Post 5 -->
+            <article class="blog-card" data-category="job-search">
+                <div class="blog-image">
+                    <img src="https://placehold.co/400x250/06b6d4/white?text=Job+Search" alt="Job Search">
+                    <span class="category-badge job-search">Job Search</span>
+                </div>
+                <div class="blog-content">
+                    <div class="post-meta">
+                        <span class="read-time"><i class="fas fa-clock"></i> 9 min</span>
+                        <span class="post-date">Oct 6, 2025</span>
+                    </div>
+                    <h3>LinkedIn Optimization: Get 3x More Recruiter Views</h3>
+                    <p>Master LinkedIn's algorithm and learn the exact strategies top job seekers use to attract recruiters and hiring managers.</p>
+                    <button class="read-more-btn small" onclick="openArticle(6)">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Blog Post 6 -->
+            <article class="blog-card" data-category="resume">
+                <div class="blog-image">
+                    <img src="https://placehold.co/400x250/14b8a6/white?text=Resume+Format" alt="Resume Format">
+                    <span class="category-badge resume">Resume Tips</span>
+                </div>
+                <div class="blog-content">
+                    <div class="post-meta">
+                        <span class="read-time"><i class="fas fa-clock"></i> 8 min</span>
+                        <span class="post-date">Oct 4, 2025</span>
+                    </div>
+                    <h3>Chronological vs Functional vs Hybrid: Which Resume Format?</h3>
+                    <p>Confused about resume formats? This comprehensive guide breaks down each type and helps you choose the best one for your situation.</p>
+                    <button class="read-more-btn small" onclick="openArticle(7)">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+        </div>
+
+        <!-- Load More -->
+        <div class="load-more-section">
+            <button class="load-more-btn">
+                <i class="fas fa-sync"></i> Load More Articles
+            </button>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <i class="fas fa-envelope-open-text"></i>
+            <h2>Get Weekly Career Tips</h2>
+            <p>Join 50,000+ professionals receiving expert advice, resume tips, and job search strategies.</p>
+            <form class="newsletter-form">
+                <label>
+                    <input type="email" placeholder="Enter your email address" required>
+                </label>
+                <button type="submit">Subscribe</button>
+            </form>
+            <p class="newsletter-note">No spam. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Resume Pro</span>
+                </div>
+                <p>Empowering job seekers with AI-powered resume building technology since 2025.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="templates.html">Templates</a></li>
+                    <li><a href="builder.html">Resume Builder</a></li>
+                    <li><a href="cover-letter.html">Cover Letter</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="blog.html">Career Blog</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="help.html">Help Center</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AI Resume Pro. All rights reserved. | Designed with <i class="fas fa-heart"></i> for job seekers worldwide</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script src="assets/js/blog.js"></script>
+</body>
+</html>
