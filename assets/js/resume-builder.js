@@ -682,9 +682,18 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     window.downloadResume = function() {
-        showNotification('Generating PDF... This feature requires html2pdf.js library', 'success');
-        // Implementation with html2pdf.js or jsPDF would go here
-        // Example: html2pdf().from(document.getElementById('resumePreview')).save('resume.pdf');
+        const element = document.getElementById('resumePreview');
+        const opt = {
+            margin: 1,
+            filename: 'resume.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+        
+        // Generate PDF
+        html2pdf().set(opt).from(element).save();
+        showNotification('PDF download started!', 'success');
     };
 
     // Initial load

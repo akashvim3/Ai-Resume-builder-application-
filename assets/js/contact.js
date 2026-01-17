@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
 
             // Email validation
-            const emailRegex = /^[^s@]+@[^s@]+.[^s@]+$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(email)) {
                 showNotification('Please enter a valid email address', 'error');
                 return;

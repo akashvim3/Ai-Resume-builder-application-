@@ -225,8 +225,18 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     window.downloadCoverLetter = function() {
-        showNotification('Generating PDF... This feature requires html2pdf.js library', 'success');
-        // Implementation with html2pdf.js would go here
+        const element = document.querySelector('.cover-letter-preview');
+        const opt = {
+            margin: 1,
+            filename: 'cover-letter.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+        
+        // Generate PDF
+        html2pdf().set(opt).from(element).save();
+        showNotification('PDF download started!', 'success');
     };
 
     function saveCoverLetterData() {
